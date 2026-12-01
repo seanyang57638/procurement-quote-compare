@@ -1,0 +1,4 @@
+interface:
+  display_name: "采购询价与比价"
+  short_description: "从多供应商原始报价核算含税到货总额，标出异常并跟踪补报价"
+  default_prompt: "使用 $procurement-quote-compare，按我的采购需求比较这些报价，列出需要向供应商确认的问题。"

@@ -1,0 +1,847 @@
+{
+  "title": "多行业模拟询价 RFQ-01",
+  "destination": "苏州",
+  "currency": "CNY",
+  "outlier_pct": 0.3,
+  "items": [
+    {
+      "sku": "BX-01",
+      "name": "档案盒",
+      "spec": "A4 / 55 mm / 蓝色 PP",
+      "unit": "个",
+      "qty": 100,
+      "allow_overbuy": true,
+      "max_days": 7,
+      "industry": "办公耗材"
+    },
+    {
+      "sku": "TP-02",
+      "name": "封箱胶带",
+      "spec": "48 mm × 100 m / 透明 BOPP",
+      "unit": "卷",
+      "qty": 60,
+      "allow_overbuy": false,
+      "max_days": 5,
+      "industry": "电商"
+    },
+    {
+      "industry": "餐饮",
+      "sku": "FD-03",
+      "name": "冷冻甜玉米粒",
+      "spec": "1 kg/袋 / 冷冻甜玉米粒",
+      "unit": "袋",
+      "qty": 30,
+      "allow_overbuy": false,
+      "max_days": 2,
+      "cold_chain": true,
+      "min_shelf_days": 90
+    },
+    {
+      "industry": "日用品",
+      "sku": "HC-04",
+      "name": "无香洗手液",
+      "spec": "500 mL / 泵瓶 / 无香",
+      "unit": "瓶",
+      "qty": 48,
+      "allow_overbuy": false,
+      "max_days": 5
+    },
+    {
+      "industry": "电商",
+      "sku": "PK-05",
+      "name": "三层瓦楞纸箱",
+      "spec": "牛皮纸 / 三层 B 楞",
+      "size": {
+        "type": "纸箱",
+        "basis": "内径",
+        "unit": "cm",
+        "length": 30,
+        "width": 20,
+        "height": 15
+      },
+      "unit": "只",
+      "qty": 100,
+      "allow_overbuy": true,
+      "max_days": 6
+    },
+    {
+      "industry": "电商",
+      "sku": "PK-06",
+      "name": "灰白快递袋",
+      "spec": "灰白 PE / 70 μm",
+      "size": {
+        "type": "快递袋",
+        "unit": "cm",
+        "width": 25,
+        "length": 35,
+        "flap": 4,
+        "basis": "可用长"
+      },
+      "unit": "只",
+      "qty": 200,
+      "allow_overbuy": false,
+      "max_days": 5
+    },
+    {
+      "industry": "电商",
+      "sku": "AP-07",
+      "name": "圆领棉 T 恤",
+      "spec": "白色 / 纯棉 / 常规版",
+      "size": {
+        "type": "服装",
+        "chart": "T-01",
+        "label": "L"
+      },
+      "unit": "件",
+      "qty": 30,
+      "allow_overbuy": false,
+      "max_days": 7
+    },
+    {
+      "industry": "电商",
+      "sku": "SH-08",
+      "name": "低帮帆布鞋",
+      "spec": "黑色 / 低帮帆布鞋",
+      "size": {
+        "type": "鞋码",
+        "system": "EU",
+        "chart": "SH-A",
+        "label": "39"
+      },
+      "unit": "双",
+      "qty": 20,
+      "allow_overbuy": false,
+      "max_days": 7
+    }
+  ],
+  "quotes": [
+    {
+      "id": "Q01",
+      "supplier": "青禾文具",
+      "sku": "BX-01",
+      "spec": "A4 / 55 mm / 蓝色 PP",
+      "unit": "个",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "箱",
+      "pack": 24,
+      "box_only": true,
+      "moq": 24,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "108.00"
+        },
+        {
+          "min": 120,
+          "price": "105.60"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "days": 4,
+      "source": "询价与聊天.md Q01",
+      "raw": "蓝色 55mm A4 PP 档案盒，24 个/箱，整箱发，1 箱起。108 元一箱，5 箱起整单按 105.60 元/箱。含税包邮，4 个自然日内到。"
+    },
+    {
+      "id": "Q02",
+      "supplier": "北辰办公",
+      "sku": "BX-01",
+      "spec": "A4 / 55 mm / 蓝色 PP",
+      "unit": "个",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "4.90"
+        },
+        {
+          "min": 100,
+          "price": "4.80"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "整单",
+        "amount": "12"
+      },
+      "days": 3,
+      "source": "北辰报价.csv 第 1–3 行",
+      "raw": "档案盒,A4 / 55 mm / 蓝色 PP,个,1–99 个 4.90，满 100 个全量 4.80,含税,12 元/单,3,1 个起可拆零"
+    },
+    {
+      "id": "Q03",
+      "supplier": "云帆商贸",
+      "sku": "BX-01",
+      "spec": "A4 / 55 mm / 蓝色 PP",
+      "unit": "个",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "4.63"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "待核"
+      },
+      "days": 3,
+      "source": "询价与聊天.md Q03",
+      "raw": "蓝色 A4 PP 档案盒，背宽 55mm，4.63 元/个含税。1 个也发，3 天到。运费我问下物流再回你。"
+    },
+    {
+      "id": "Q04",
+      "supplier": "柏川仓配",
+      "sku": "BX-01",
+      "spec": "A4 / 55 mm / 蓝色 PP",
+      "unit": "个",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "箱",
+      "pack": 24,
+      "box_only": true,
+      "moq": 48,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "11.52"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "days": 3,
+      "source": "询价与聊天.md Q04",
+      "raw": "A4 蓝色 PP 档案盒 55mm，24 个/箱，整箱订，2 箱起。11.52 元/箱，含税包邮，3 天到。"
+    },
+    {
+      "id": "Q05",
+      "supplier": "青禾文具",
+      "sku": "TP-02",
+      "spec": "48 mm × 100 m / 透明 BOPP",
+      "unit": "卷",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "箱",
+      "pack": 36,
+      "box_only": true,
+      "moq": 36,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "270.00"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "days": 4,
+      "source": "询价与聊天.md Q05",
+      "raw": "透明 BOPP 胶带 48mm×100m，36 卷/箱，1 箱起，只走整箱。270 元/箱含税包邮，4 天到。"
+    },
+    {
+      "id": "Q06",
+      "supplier": "北辰办公",
+      "sku": "TP-02",
+      "spec": "48 mm × 100 m / 透明 BOPP",
+      "unit": "卷",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 60,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "8.00"
+        }
+      ],
+      "tax": "未税",
+      "tax_rate": "0.13",
+      "weight_kg": "0.25",
+      "freight": {
+        "mode": "每公斤",
+        "amount": "2"
+      },
+      "days": 4,
+      "source": "北辰报价.csv 第 1、2、4 行",
+      "raw": "封箱胶带,48 mm × 100 m / 透明 BOPP,卷,8.00,未税 加 13%,2 元/kg（含税） 每卷计费重 0.25kg,4,60 卷起可按卷订"
+    },
+    {
+      "id": "Q07",
+      "supplier": "云帆商贸",
+      "sku": "TP-02",
+      "spec": "48 mm × 100 m / 透明 BOPP",
+      "unit": "卷",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "8.70"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "days": 7,
+      "source": "询价与聊天.md Q07",
+      "raw": "透明 BOPP 胶带 48mm×100m，8.70 元/卷含税包邮，1 卷起可拆，7 天到。"
+    },
+    {
+      "id": "Q08",
+      "supplier": "柏川仓配",
+      "sku": "TP-02",
+      "spec": "48 mm × 50 m / 透明 BOPP",
+      "unit": "卷",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "7.60"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "days": 3,
+      "source": "询价与聊天.md Q08",
+      "raw": "透明 BOPP 胶带我报 48mm×50m 的，7.60 元/卷含税包邮，1 卷起可拆，3 天到。"
+    },
+    {
+      "id": "Q09",
+      "supplier": "禾谷冻品",
+      "sku": "FD-03",
+      "spec": "1 kg/袋 / 冷冻甜玉米粒",
+      "unit": "袋",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "箱",
+      "pack": 10,
+      "box_only": true,
+      "moq": 10,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "96"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "整单",
+        "amount": 18
+      },
+      "source": "多行业询价与报价.md Q09",
+      "raw": "1kg 袋装冷冻甜玉米粒，10 袋/箱，一箱起、只发整箱，含税 96 元/箱。全程冷链，整单含税运费 18 元，另收每单含税冷链服务费 12 元。2 天到，保证到货剩余保质期至少 120 天。",
+      "extra_fee": {
+        "name": "冷链服务费",
+        "amount": 12
+      },
+      "cold_chain": true,
+      "shelf_days": 120,
+      "days": 2
+    },
+    {
+      "id": "Q10",
+      "supplier": "鲜桥食材",
+      "sku": "FD-03",
+      "spec": "1 kg/袋 / 冷冻甜玉米粒",
+      "unit": "袋",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "9.90"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "source": "多行业询价与报价.md Q10",
+      "raw": "冷冻甜玉米粒 1kg/袋。可拆，1 袋起，9.90 元/袋含税，冷链包邮无附加费。2 天到，到货保证剩余 60 天。",
+      "cold_chain": true,
+      "shelf_days": 60,
+      "days": 2
+    },
+    {
+      "id": "Q11",
+      "supplier": "青栈配送",
+      "sku": "FD-03",
+      "spec": "1 kg/袋 / 冷冻甜玉米粒",
+      "unit": "袋",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "9.60"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "整单",
+        "amount": 6
+      },
+      "source": "多行业询价与报价.md Q11",
+      "raw": "1kg/袋冻甜玉米粒，可按袋下单，1 袋起。9.60 元/袋含税，整单运费含税 6 元，冷链服务费等仓库确认。全程冷链，2 天到，到货余效保证 100 天。",
+      "extra_fee": {
+        "name": "冷链服务费",
+        "amount": null
+      },
+      "cold_chain": true,
+      "shelf_days": 100,
+      "days": 2
+    },
+    {
+      "id": "Q12",
+      "supplier": "澄禾日用",
+      "sku": "HC-04",
+      "spec": "500 mL / 泵瓶 / 无香",
+      "unit": "瓶",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "箱",
+      "pack": 24,
+      "box_only": true,
+      "moq": 24,
+      "tiers": [
+        {
+          "min": 1,
+          "price": 156
+        },
+        {
+          "min": 48,
+          "price": 144
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "source": "多行业询价与报价.md Q12",
+      "raw": "无香洗手液，500mL 泵瓶，24 瓶/箱，1 箱起只走整箱。156 元/箱，满 2 箱全量按 144 元/箱，含税包邮，3 天到。",
+      "days": 3
+    },
+    {
+      "id": "Q13",
+      "supplier": "百沐清洁",
+      "sku": "HC-04",
+      "spec": "500 mL / 补充袋 / 无香",
+      "unit": "袋",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "5.30"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "source": "多行业询价与报价.md Q13",
+      "raw": "我们是 500mL 无香袋装补充液，5.30 元/袋含税包邮。1 袋起可拆，3 天到。",
+      "days": 3
+    },
+    {
+      "id": "Q14",
+      "supplier": "月桂商行",
+      "sku": "HC-04",
+      "spec": "500 mL / 泵瓶 / 无香",
+      "unit": "瓶",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "6.20"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "整单",
+        "amount": 6
+      },
+      "source": "多行业询价与报价.md Q14",
+      "raw": "500mL 无香泵瓶，6.20 元/瓶含税，1 瓶起可拆。整单运费含税 6 元，4 天到。",
+      "days": 4
+    },
+    {
+      "id": "Q15",
+      "supplier": "梧桐纸品",
+      "sku": "PK-05",
+      "spec": "牛皮纸 / 三层 B 楞",
+      "unit": "只",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 100,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "2.80"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "source": "多行业询价与报价.md Q15",
+      "raw": "牛皮纸三层 B 楞，内径长×宽×高 300×200×150 mm，100 只起可按只下单。2.80 元/只含税包邮，4 天到。",
+      "size": {
+        "type": "纸箱",
+        "basis": "内径",
+        "unit": "mm",
+        "length": 300,
+        "width": 200,
+        "height": 150
+      },
+      "days": 4
+    },
+    {
+      "id": "Q16",
+      "supplier": "合方包装",
+      "sku": "PK-05",
+      "spec": "牛皮纸 / 三层 B 楞",
+      "unit": "只",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 100,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "2.40"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "source": "多行业询价与报价.md Q16",
+      "raw": "牛皮纸三层 B 楞，报外径 30×20×15 cm（长宽高），内径未测。100 只起可散订，2.40 元/只含税包邮，4 天到。",
+      "size": {
+        "type": "纸箱",
+        "basis": "外径",
+        "unit": "cm",
+        "length": 30,
+        "width": 20,
+        "height": 15
+      },
+      "days": 4
+    },
+    {
+      "id": "Q17",
+      "supplier": "织港包材",
+      "sku": "PK-05",
+      "spec": "牛皮纸 / 三层 B 楞",
+      "unit": "只",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 100,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "2.60"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "整单",
+        "amount": 12
+      },
+      "source": "多行业询价与报价.md Q17",
+      "raw": "牛皮纸三层 B 楞，内长 30cm、内宽 20cm、内高 15cm。100 只起按只订，2.60 元/只含税，另收整单含税运费 12 元，4 天到。",
+      "size": {
+        "type": "纸箱",
+        "basis": "内径",
+        "unit": "cm",
+        "length": 30,
+        "width": 20,
+        "height": 15
+      },
+      "days": 4
+    },
+    {
+      "id": "Q18",
+      "supplier": "梧桐纸品",
+      "sku": "PK-06",
+      "spec": "灰白 PE / 70 μm",
+      "unit": "只",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "0.32"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "source": "多行业询价与报价.md Q18",
+      "raw": "灰白 PE 快递袋，厚 70μm，宽 250mm、含舌总长 390mm，封舌 40mm。1 只起可散订，0.32 元/只含税包邮，4 天到。",
+      "size": {
+        "type": "快递袋",
+        "unit": "mm",
+        "width": 250,
+        "length": 390,
+        "flap": 40,
+        "basis": "含舌总长"
+      },
+      "days": 4
+    },
+    {
+      "id": "Q19",
+      "supplier": "合方包装",
+      "sku": "PK-06",
+      "spec": "灰白 PE / 70 μm",
+      "unit": "只",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "0.28"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "source": "多行业询价与报价.md Q19",
+      "raw": "灰白 PE 70μm，宽 25cm，含舌总长 35cm，封舌 4cm。1 只起按只订，0.28 元/只含税包邮，4 天到。",
+      "size": {
+        "type": "快递袋",
+        "unit": "cm",
+        "width": 25,
+        "length": 35,
+        "flap": 4,
+        "basis": "含舌总长"
+      },
+      "days": 4
+    },
+    {
+      "id": "Q20",
+      "supplier": "织港包材",
+      "sku": "PK-06",
+      "spec": "灰白 PE / 70 μm",
+      "unit": "只",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "0.35"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "source": "多行业询价与报价.md Q20",
+      "raw": "灰白 PE 70μm 快递袋，宽 25cm、可用袋长 35cm，另有 4cm 封舌。1 只起，散订 0.35 元/只含税包邮，4 天到。",
+      "size": {
+        "type": "快递袋",
+        "unit": "cm",
+        "width": 25,
+        "length": 35,
+        "flap": 4,
+        "basis": "可用长"
+      },
+      "days": 4
+    },
+    {
+      "id": "Q21",
+      "supplier": "棉屿服饰",
+      "sku": "AP-07",
+      "spec": "白色 / 纯棉 / 常规版",
+      "unit": "件",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "24"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "source": "多行业询价与报价.md Q21",
+      "raw": "白色纯棉常规版圆领 T，按买方 T-01 尺码表交 L 码。1 件起可散订，24 元/件含税包邮，6 天到。",
+      "size": {
+        "type": "服装",
+        "chart": "T-01",
+        "label": "L"
+      },
+      "days": 6
+    },
+    {
+      "id": "Q22",
+      "supplier": "平纹服饰",
+      "sku": "AP-07",
+      "spec": "白色 / 纯棉 / 常规版",
+      "unit": "件",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "20"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "source": "多行业询价与报价.md Q22",
+      "raw": "白色纯棉常规版圆领 T，L 码，按我厂 T-02 表。1 件起可散订，20 元/件含税包邮，6 天到。",
+      "size": {
+        "type": "服装",
+        "chart": "T-02",
+        "label": "L"
+      },
+      "days": 6
+    },
+    {
+      "id": "Q23",
+      "supplier": "南桥鞋业",
+      "sku": "SH-08",
+      "spec": "黑色 / 低帮帆布鞋",
+      "unit": "双",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "48"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "source": "多行业询价与报价.md Q23",
+      "raw": "黑色低帮帆布鞋，可按买方 SH-A 鞋楦表生产，欧码 EU 39。1 双起可散订，48 元/双含税包邮，6 天到。",
+      "size": {
+        "type": "鞋码",
+        "system": "EU",
+        "chart": "SH-A",
+        "label": "39"
+      },
+      "days": 6
+    },
+    {
+      "id": "Q24",
+      "supplier": "杉林鞋业",
+      "sku": "SH-08",
+      "spec": "黑色 / 低帮帆布鞋",
+      "unit": "双",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "pack": null,
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "44"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "source": "多行业询价与报价.md Q24",
+      "raw": "黑色低帮帆布鞋，按 SH-A 编号报中国码 CN 245，未提供与 EU 码的对照。1 双起可散订，44 元/双含税包邮，6 天到。",
+      "size": {
+        "type": "鞋码",
+        "system": "CN",
+        "chart": "SH-A",
+        "label": "245"
+      },
+      "days": 6
+    }
+  ]
+}
