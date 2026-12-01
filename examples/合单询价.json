@@ -1,0 +1,334 @@
+{
+  "title": "电商包材补货（模拟）",
+  "currency": "CNY",
+  "destination": "苏州",
+  "items": [
+    {
+      "industry": "电商",
+      "sku": "CT-01",
+      "name": "三层瓦楞纸箱",
+      "spec": "牛皮纸 / 三层 B 楞",
+      "size": {
+        "type": "纸箱",
+        "basis": "内径",
+        "unit": "mm",
+        "length": 300,
+        "width": 200,
+        "height": 150
+      },
+      "unit": "只",
+      "qty": 100,
+      "allow_overbuy": false,
+      "max_days": 5
+    },
+    {
+      "industry": "电商",
+      "sku": "BG-02",
+      "name": "灰白快递袋",
+      "spec": "灰白 PE / 70 μm",
+      "size": {
+        "type": "快递袋",
+        "basis": "可用长",
+        "unit": "mm",
+        "width": 250,
+        "length": 350,
+        "flap": 40
+      },
+      "unit": "只",
+      "qty": 200,
+      "allow_overbuy": false,
+      "max_days": 5
+    },
+    {
+      "industry": "电商",
+      "sku": "TP-03",
+      "name": "透明封箱胶带",
+      "spec": "48 mm × 100 m / 透明 BOPP",
+      "unit": "卷",
+      "qty": 12,
+      "allow_overbuy": false,
+      "max_days": 5
+    }
+  ],
+  "quotes": [
+    {
+      "id": "A1",
+      "supplier": "梧桐纸品",
+      "sku": "CT-01",
+      "spec": "牛皮纸 / 三层 B 楞",
+      "size": {
+        "type": "纸箱",
+        "basis": "内径",
+        "unit": "mm",
+        "length": 300,
+        "width": 200,
+        "height": 150
+      },
+      "unit": "只",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "2.50"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "整单",
+        "amount": 18
+      },
+      "days": 3,
+      "source": "合单询价原文.md A1",
+      "raw": "三层瓦楞纸箱按买方所列规格，2.50 元/只含税，1 只起可拆零，3 天到苏州。"
+    },
+    {
+      "id": "A2",
+      "supplier": "梧桐纸品",
+      "sku": "BG-02",
+      "spec": "灰白 PE / 70 μm",
+      "size": {
+        "type": "快递袋",
+        "basis": "可用长",
+        "unit": "mm",
+        "width": 250,
+        "length": 350,
+        "flap": 40
+      },
+      "unit": "只",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "0.35"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "整单",
+        "amount": 18
+      },
+      "days": 3,
+      "source": "合单询价原文.md A2",
+      "raw": "灰白快递袋按买方所列规格，0.35 元/只含税，1 只起可拆零，3 天到苏州。"
+    },
+    {
+      "id": "A3",
+      "supplier": "梧桐纸品",
+      "sku": "TP-03",
+      "spec": "48 mm × 100 m / 透明 BOPP",
+      "unit": "卷",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "8.00"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "整单",
+        "amount": 18
+      },
+      "days": 3,
+      "source": "合单询价原文.md A3",
+      "raw": "透明封箱胶带按买方所列规格，8.00 元/卷含税，1 卷起可拆零，3 天到苏州。"
+    },
+    {
+      "id": "B1",
+      "supplier": "织港包材",
+      "sku": "CT-01",
+      "spec": "牛皮纸 / 三层 B 楞",
+      "size": {
+        "type": "纸箱",
+        "basis": "内径",
+        "unit": "mm",
+        "length": 300,
+        "width": 200,
+        "height": 150
+      },
+      "unit": "只",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "2.48"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "整单",
+        "amount": 22
+      },
+      "days": 3,
+      "source": "合单询价原文.md B1",
+      "raw": "三层瓦楞纸箱按买方所列规格，2.48 元/只含税，1 只起可拆零，3 天到苏州。"
+    },
+    {
+      "id": "B2",
+      "supplier": "织港包材",
+      "sku": "BG-02",
+      "spec": "灰白 PE / 70 μm",
+      "size": {
+        "type": "快递袋",
+        "basis": "可用长",
+        "unit": "mm",
+        "width": 250,
+        "length": 350,
+        "flap": 40
+      },
+      "unit": "只",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "0.34"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "整单",
+        "amount": 22
+      },
+      "days": 3,
+      "source": "合单询价原文.md B2",
+      "raw": "灰白快递袋按买方所列规格，0.34 元/只含税，1 只起可拆零，3 天到苏州。"
+    },
+    {
+      "id": "B3",
+      "supplier": "织港包材",
+      "sku": "TP-03",
+      "spec": "48 mm × 100 m / 透明 BOPP",
+      "unit": "卷",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "7.10"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "整单",
+        "amount": 22
+      },
+      "days": 3,
+      "source": "合单询价原文.md B3",
+      "raw": "透明封箱胶带按买方所列规格，7.10 元/卷含税，1 卷起可拆零，3 天到苏州。"
+    },
+    {
+      "id": "C1",
+      "supplier": "云帆商贸",
+      "sku": "CT-01",
+      "spec": "牛皮纸 / 三层 B 楞",
+      "size": {
+        "type": "纸箱",
+        "basis": "内径",
+        "unit": "mm",
+        "length": 300,
+        "width": 200,
+        "height": 150
+      },
+      "unit": "只",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "2.80"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "days": 3,
+      "source": "合单询价原文.md C1",
+      "raw": "三层瓦楞纸箱按买方所列规格，2.80 元/只含税，1 只起可拆零，3 天到苏州。"
+    },
+    {
+      "id": "C2",
+      "supplier": "云帆商贸",
+      "sku": "BG-02",
+      "spec": "灰白 PE / 70 μm",
+      "size": {
+        "type": "快递袋",
+        "basis": "可用长",
+        "unit": "mm",
+        "width": 250,
+        "length": 350,
+        "flap": 40
+      },
+      "unit": "只",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "0.32"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "days": 3,
+      "source": "合单询价原文.md C2",
+      "raw": "灰白快递袋按买方所列规格，0.32 元/只含税，1 只起可拆零，3 天到苏州。"
+    },
+    {
+      "id": "C3",
+      "supplier": "云帆商贸",
+      "sku": "TP-03",
+      "spec": "48 mm × 100 m / 透明 BOPP",
+      "unit": "卷",
+      "destination": "苏州",
+      "currency": "CNY",
+      "basis": "件",
+      "box_only": false,
+      "moq": 1,
+      "tiers": [
+        {
+          "min": 1,
+          "price": "6.00"
+        }
+      ],
+      "tax": "含税",
+      "freight": {
+        "mode": "包邮"
+      },
+      "days": 3,
+      "source": "合单询价原文.md C3",
+      "raw": "透明封箱胶带按买方所列规格，6.00 元/卷含税，1 卷起可拆零，3 天到苏州。"
+    }
+  ]
+}

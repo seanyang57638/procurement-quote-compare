@@ -1,0 +1,82 @@
+{
+  "currency": "CNY",
+  "destination": "苏州",
+  "skus": [
+    "CT-01",
+    "BG-02",
+    "TP-03"
+  ],
+  "policies": [
+    {
+      "id": "P-A",
+      "supplier": "梧桐纸品",
+      "quotes": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "scope": "全部订单",
+      "usage": "每单可用",
+      "min_goods": 0,
+      "discounts": [
+        {
+          "at": 300,
+          "amount_off": 20
+        }
+      ],
+      "freight": {
+        "flat": 18,
+        "free_at": 300,
+        "basis": "折后货款"
+      },
+      "fee": 0,
+      "source": "合单询价原文.md 条款 A",
+      "raw": "梧桐纸品确认下列三款可混装。单品单买也按同样条款，无整单起订额。每单含税货款满 300 元立减 20 元，折后货款满 300 元包邮，否则每单含税运费 18 元。无其他附加费，每张订单均可用。"
+    },
+    {
+      "id": "P-B",
+      "supplier": "织港包材",
+      "quotes": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "scope": "全部订单",
+      "usage": "每单可用",
+      "min_goods": 150,
+      "discounts": [
+        {
+          "at": 350,
+          "rate_off": "0.02"
+        }
+      ],
+      "freight": {
+        "flat": 22,
+        "free_at": null
+      },
+      "fee": 0,
+      "source": "合单询价原文.md 条款 B",
+      "raw": "织港包材确认三款可混装。每张订单折前含税货款至少 150 元，含单品订单。满 350 元整单货款打 98 折，含税运费每单 22 元，无免邮、无附加费。每张订单均可用。"
+    },
+    {
+      "id": "P-C",
+      "supplier": "云帆商贸",
+      "quotes": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "scope": "全部订单",
+      "usage": "每单可用",
+      "min_goods": 0,
+      "discounts": [],
+      "freight": {
+        "flat": 0,
+        "free_at": null
+      },
+      "fee": 0,
+      "source": "合单询价原文.md 条款 C",
+      "raw": "云帆商贸确认三款可同单送苏州。单品、混单都包邮，无整单起订额、整单折扣或附加费，允许分别下单。"
+    }
+  ]
+}

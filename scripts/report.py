@@ -17,6 +17,7 @@ from sizes import display_size
 NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 ET.register_namespace("", NS)
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "quote-template.xlsx"
+ORDER_TEMPLATE = TEMPLATE.with_name("order-template.xlsx")
 
 
 def tag(name):
@@ -124,10 +125,14 @@ def detail_line(r, i):
                  number(q.get("shelf_days")), r["fee"], fee.get("name")], tuple(alerts))
 
 
-def report_sheets(result):
+def detail_rows(result):
     # Keep each exact SKU contiguous in the workbook, including numeric-looking text IDs.
     order = {s["item"]["sku"]: i for i,s in enumerate(result["summary"])}
-    rows = sorted(result["rows"], key=lambda r: order.get(r["q"].get("sku"), len(order)))
+    return sorted(result["rows"], key=lambda r: order.get(r["q"].get("sku"), len(order)))
+
+
+def report_sheets(result):
+    rows = detail_rows(result)
     group_positions = defaultdict(list)
     for i,r in enumerate(rows,8):
         group_positions[r["q"].get("sku")].append(i)
@@ -183,7 +188,7 @@ def content_lines(text, width):
     return sum(max(1, math.ceil(width_of(line) / max(5, width - 2))) for line in text.split("\n"))
 
 
-def worksheet(xml, note, lines, frozen, index):
+def worksheet(xml, note, lines, frozen, wrap):
     root = ET.fromstring(xml)
     data = root.find(tag("sheetData"))
     put(data.find(f"{tag('row')}[@r='5']/{tag('c')}[@r='B5']"), note)
@@ -193,7 +198,6 @@ def worksheet(xml, note, lines, frozen, index):
         styles.append({c.get("r")[:-1]: c.get("s", "0") for c in model})
         data.remove(model)
     widths = {int(c.get("min")): float(c.get("width")) for c in root.find(tag("cols"))}
-    wrap = [{"E","H","N","O"},{"E","Y","Z","AA","AE"},{"G","H"},{"F","G"}][index]
     for i, line in enumerate(lines, 8):
         row = ET.SubElement(data, tag("row"), {"r":str(i), "ht":"14", "customHeight":"1"})
         height_lines = 1
@@ -218,22 +222,31 @@ def worksheet(xml, note, lines, frozen, index):
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
-def export_xlsx(result, filename):
+def export_xlsx(result, filename, orders=None):
     output = Path(filename)
     if output.suffix.lower() != ".xlsx":
         raise ValueError("输出文件名须以 .xlsx 结尾")
     sheets = report_sheets(result)
+    wraps = [{"E","H","N","O"},{"E","Y","Z","AA","AE"},{"G","H"},{"F","G"}]
+    template = TEMPLATE
+    if orders is not None:
+        from order_report import order_sheets
+        _, lines, frozen = sheets[0]
+        sheets[0] = (f"{result['title']}    原始单项报价。执行订单条款后的单购基准及分单方案见「整单比价」。", lines, frozen)
+        sheets = order_sheets(result,orders) + sheets
+        wraps = [{"D","M"},{"L","M"},{"F","K"},{"G","L","M","N","O"}] + wraps
+        template = ORDER_TEMPLATE
     output.parent.mkdir(parents=True, exist_ok=True)
     tmp = tempfile.NamedTemporaryFile(prefix=".quotes-", suffix=".xlsx", dir=output.parent, delete=False)
     tmp.close()
     try:
-        with ZipFile(TEMPLATE) as src, ZipFile(tmp.name, "w") as dst:
+        with ZipFile(template) as src, ZipFile(tmp.name, "w") as dst:
             for info in src.infolist():
                 raw = src.read(info.filename)
-                match = re.fullmatch(r"xl/worksheets/sheet([1-4])\.xml", info.filename)
+                match = re.fullmatch(r"xl/worksheets/sheet(\d+)\.xml", info.filename)
                 if match:
                     index = int(match[1]) - 1
-                    raw = worksheet(raw, *sheets[index], index)
+                    raw = worksheet(raw, *sheets[index], wraps[index])
                 dst.writestr(info, raw)
         os.replace(tmp.name, output)
     finally:

@@ -228,6 +228,31 @@ def assess(q, item, doc):
     return r
 
 
+def classify_rows(rows, threshold):
+    groups = defaultdict(list)
+    counts = Counter((r["q"].get("sku"), canonical(r["q"].get("supplier"))) for r in rows)
+    for r in rows:
+        q = r["q"]
+        groups[q.get("sku")].append(r)
+        if q.get("supplier") and counts[q.get("sku"), canonical(q["supplier"])] > 1:
+            add_issue(r, "supplier", "同一供应商重复报价", "请核实有效版本或确认各价格所属的数量档。")
+    for group in groups.values():
+        peers = [r for r in group if not r["issues"] and r["gross_unit"] is not None]
+        if len(peers) < 3:
+            continue
+        benchmark = median(r["gross_unit"] for r in peers)
+        for r in peers:
+            r["peer_median"] = benchmark
+            if abs(r["gross_unit"] - benchmark) > benchmark * threshold and not r["q"]["price_confirmed"]:
+                question = (f"请复核报价单位和小数点。含税货价 {r['gross_unit']:.4f}，"
+                            f"同规格中位数 {benchmark:.4f}，偏差超过 {threshold:.0%}。")
+                add_issue(r, "price", "单价偏离同规格中位数", question)
+    for r in rows:
+        kinds = {x["kind"] for x in r["issues"]}
+        r["status"] = EXCLUDED if EXCLUDED in kinds else REVIEW if kinds else OK
+    return groups
+
+
 def compare(doc, events=()):
     if not isinstance(doc, dict) or not all(isinstance(doc.get(k), str) and doc[k].strip()
                                            for k in ("currency", "destination")):
@@ -256,27 +281,7 @@ def compare(doc, events=()):
         raise ValueError("异常价阈值须为正数，例如 0.30")
     quotes, evidence = apply_events(doc.get("quotes"), list(events))
     rows = [assess(q, items.get(q.get("sku")), doc) for q in quotes]
-    groups = defaultdict(list)
-    counts = Counter((q.get("sku"), canonical(q.get("supplier"))) for q in quotes)
-    for r in rows:
-        q = r["q"]
-        groups[q.get("sku")].append(r)
-        if q.get("supplier") and counts[q.get("sku"), canonical(q["supplier"])] > 1:
-            add_issue(r, "supplier", "同一供应商重复报价", "请核实有效版本或确认各价格所属的数量档。")
-    for group in groups.values():
-        peers = [r for r in group if not r["issues"] and r["gross_unit"] is not None]
-        if len(peers) < 3:
-            continue
-        benchmark = median(r["gross_unit"] for r in peers)
-        for r in peers:
-            r["peer_median"] = benchmark
-            if abs(r["gross_unit"] - benchmark) > benchmark * threshold and not r["q"]["price_confirmed"]:
-                question = (f"请复核报价单位和小数点。含税货价 {r['gross_unit']:.4f}，"
-                            f"同规格中位数 {benchmark:.4f}，偏差超过 {threshold:.0%}。")
-                add_issue(r, "price", "单价偏离同规格中位数", question)
-    for r in rows:
-        kinds = {x["kind"] for x in r["issues"]}
-        r["status"] = EXCLUDED if EXCLUDED in kinds else REVIEW if kinds else OK
+    groups = classify_rows(rows, threshold)
     summary = []
     for sku, item in items.items():
         group = groups[sku]
